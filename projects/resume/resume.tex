@@ -1,0 +1,89 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Single Column Resume
+% LaTeX Template
+% Compiled with XeLaTeX
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[]{resume-openfont}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     TITLE NAME
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\namesection{Naib}{Baghirov}{
+{\fontsize{9pt}{11pt}\selectfont
+\href{mailto:naib.baghirov@gmail.com}{naib.baghirov@gmail.com} | (+1) 647 676 3323 |
+\href{https://nbaghiro.com}{nbaghiro.com} |
+\href{https://www.linkedin.com/in/naib-baghirov-03182170}{LinkedIn://naib-baghirov} |
+\href{https://github.com/nbaghiro}{Github://nbaghiro}
+} \\
+\vspace{2pt}
+{\fontsize{8pt}{10pt}\selectfont\color{links}
+BS in Computer Science | University of Waterloo | December 2015 | Waterloo, CA
+}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     EXPERIENCE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\vspace{8pt}
+
+\runsubsection{Beautiful.ai}
+\descript{| Staff Software Engineer | January 2022 - Present}
+\begin{tightemize}
+\item Firebase Realtime DB to MongoDB migration including schema/model design, real-time sync service for incremental transfer, client adapter layer for dual-database support, phased production cutover
+\item Conversational AI presentation generation (v2 architecture redesign) with chat-based slide concept iteration and refinement, integrated image generation models: Flux via Replicate, Imagen/Gemini via Google, DALL-E via OpenAI
+\item Zoom/Google Meet integrations with presenter view (slide notes, navigation controls) and audience player view using per-viewer instances in individual Zoom clients for improved video/animation rendering versus screen sharing
+\item MCP (Model Context Protocol) server for Claude Desktop integration, public generation API for automation platforms (N8N, Make, Zapier), OAuth 2.0 identity provider for Beautiful.ai user authentication
+\item Spreadsheet linking system connecting slides to Google Sheets, OneDrive Excel, Airtable, Smartsheet, Zoho Sheets with automatic table/chart data synchronization on external source updates
+\item Mux video integration for HLS streaming with AB tested migration from FFMPEG-based transcoding
+\item Numerous additional features: Salesforce/HubSpot presentation analytics integrations, password-protected link sharing, Microsoft authentication, PDF compression via gsutils, checkout flow redesign, and others
+\item Technologies: Node.js, Backbone.js, React, TypeScript, Redis, MongoDB, GCP
+\end{tightemize}
+\sectionsep
+
+\runsubsection{Taplytics}
+\descript{| Senior Software Engineer | November 2019 - January 2022}
+\begin{tightemize}
+\item Simulations feature for Customer Journey graph enabling customers to preview live Audience data flow in real-time, including updates to Audience Ingestor, Journey State, API services, and Dashboard
+\item Mongo proxy service with API interface for generating configuration data based on request types, storing in CDN/Redis, and providing fetching API for internal services and SDKs
+\item Recommendation service integrating multiple external sources including client-specific services and Cassandra
+\item Feature Flagging system support and maintenance based on customer feedback from triage, including bug fixes and feature enhancements
+\item Technologies: Python, Node.js, React, Redux, PostgreSQL, Docker, AWS
+\end{tightemize}
+\sectionsep
+
+\runsubsection{Thrive Savings}
+\descript{| Founding Software Engineer | February 2018 - November 2019}
+\begin{tightemize}
+\item Bank aggregation layer supporting multiple providers (Flinks, Quovo, Plaid) with provider-specific strengths per bank, generic abstraction layer for bank selection routing users to optimal provider
+\item VersaPay integration for automated credit card payments based on user-defined savings configurations and schedules
+\item SynapseFI integration for debit card issuing allowing customers to spend directly from savings accounts
+\item Cross-platform mobile application built with React Native for iOS and Android, web version ported from React Native to React using react-native-web
+\item Backend API serving JSON endpoints for mobile/web clients, background task processing for transaction analysis and savings calculations, database design, and deployment infrastructure
+\item Technologies: Node.js, React Native, React, Redux, PostgreSQL, AWS
+\end{tightemize}
+\sectionsep
+
+\runsubsection{Bamba Group}
+\descript{| Software Engineer | February 2017 - February 2018}
+\begin{tightemize}
+\item Drag-and-drop canvas survey builder for visual creation of complex surveys with branching logic, major UX improvement over previous list-based interface
+\item Multi-channel chatbot integrations enabling survey participation via Facebook Messenger, WhatsApp, and web chat in addition to existing SMS channel
+\item Report dashboard displaying aggregated survey results with PDF export and response querying functionality
+\item Technologies: PHP, jQuery, MySQL, AWS
+\end{tightemize}
+\sectionsep
+
+\runsubsection{Clipwire Games}
+\descript{| Game Developer | January 2016 - February 2017}
+\begin{tightemize}
+\item Game development using Unity for 3D/2D titles published across Android, iOS, and WebGL: Redshift, Sticker Clicker, Bingo World Tour, Bingo Story, Game Trillionaire, Stringuistics
+\item Translation management web application enabling translators to localize game content and process payments
+\item Technologies: Unity3D, C\#, PHP, Laravel, jQuery, MySQL, AWS
+\end{tightemize}
+\sectionsep
+
+\end{document}

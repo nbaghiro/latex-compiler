@@ -1,0 +1,24 @@
+# LaTeX auxiliary files (in all project directories)
+projects/**/*.aux
+projects/**/*.log
+projects/**/*.out
+projects/**/*.fdb_latexmk
+projects/**/*.fls
+projects/**/*.synctex.gz
+projects/**/*.xdv
+
+# Output PDFs (optional - comment out if you want to commit PDFs)
+projects/**/*.pdf
+
+# macOS
+.DS_Store
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Docker
+.dockerignore
