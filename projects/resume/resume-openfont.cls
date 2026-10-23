@@ -2,6 +2,10 @@
 \ProvidesClass{resume-openfont}[2014/04/30 CV class]
 \NeedsTeXFormat{LaTeX2e}
 \DeclareOption{print}{\def\@cv@print{}}
+% compact: same look, tuned to hold a longer history on one page. Every length it changes is
+% defined once below and used everywhere, so the two settings cannot drift apart.
+\newif\if@cv@compact\@cv@compactfalse
+\DeclareOption{compact}{\@cv@compacttrue}
 \DeclareOption*{%
   \PassOptionsToClass{\CurrentOption}{article}
 }
@@ -9,13 +13,30 @@
 \LoadClass{article}
 
 % Package Imports
-\usepackage[hmargin=1.25cm, vmargin=0.75cm]{geometry}
+\if@cv@compact
+  \usepackage[hmargin=1.05cm, vmargin=0.6cm]{geometry}
+\else
+  \usepackage[hmargin=1.25cm, vmargin=0.75cm]{geometry}
+\fi
 \usepackage{hyperref}
 \usepackage{fontspec}
 \usepackage{xcolor}
 \usepackage{titlesec}
 \usepackage[absolute]{textpos}
 \usepackage{enumitem}
+
+% The lengths compact changes, in one place
+\if@cv@compact
+  \newcommand{\cv@namesize}{25pt}\newcommand{\cv@nameskip}{30pt}
+  \newcommand{\cv@bodysize}{9.2pt}\newcommand{\cv@bodyskip}{11pt}
+  \newcommand{\cv@rolegap}{7pt}\newcommand{\cv@sectiongap}{7pt}
+  \newcommand{\cv@listgap}{1mm}\newcommand{\cv@itemgap}{0.6pt}
+\else
+  \newcommand{\cv@namesize}{32pt}\newcommand{\cv@nameskip}{40pt}
+  \newcommand{\cv@bodysize}{10pt}\newcommand{\cv@bodyskip}{12pt}
+  \newcommand{\cv@rolegap}{8pt}\newcommand{\cv@sectiongap}{10pt}
+  \newcommand{\cv@listgap}{2mm}\newcommand{\cv@itemgap}{1pt}
+\fi
 
 % Color definitions
 \definecolor{primary}{HTML}{2b2b2b}
@@ -36,8 +57,8 @@
 % Name command
 \newcommand{\namesection}[3]{
   \centering{
-    \fontsize{32pt}{40pt}\fontspec{Lato Hairline}\selectfont #1
-    \fontsize{32pt}{40pt}\fontspec{Lato Light}\selectfont #2
+    \fontsize{\cv@namesize}{\cv@nameskip}\fontspec{Lato Hairline}\selectfont #1
+    \fontsize{\cv@namesize}{\cv@nameskip}\fontspec{Lato Light}\selectfont #2
   } \\[5pt]
   \centering{
     \fontsize{10pt}{12pt}\fontspec{Lato Regular}\selectfont #3
@@ -49,7 +70,7 @@
 % Section seperators
 \titlespacing{\section}{0pt}{0pt}{0pt}
 \titlespacing{\subsection}{0pt}{0pt}{0pt}
-\newcommand{\sectionsep}{\vspace{10pt}}
+\newcommand{\sectionsep}{\vspace{\cv@sectiongap}}
 
 % Headings command
 \titleformat{\section}{
@@ -64,7 +85,7 @@
 
 % Role description (company | title | dates | location)
 \newcommand{\runsubsection}[1]{
-  \vspace{8pt}
+  \vspace{\cv@rolegap}
   \color{subheadings}\fontspec{Lato Bold}\fontsize{11pt}{11pt}\selectfont\bfseries #1 \normalfont
 }
 
@@ -80,9 +101,10 @@
 
 % Bullet Lists with fewer gaps command
 \newenvironment{tightemize}{
-  \vspace{2mm}
-  \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=0pt,parsep=0pt,partopsep=0pt]
-  \setlength{\itemsep}{1pt}
+  \vspace{\cv@listgap}
+  \fontsize{\cv@bodysize}{\cv@bodyskip}\selectfont
+  \begin{itemize}[leftmargin=*,itemsep=\cv@itemgap,topsep=0pt,parsep=0pt,partopsep=0pt]
+  \setlength{\itemsep}{\cv@itemgap}
   \setlength{\parskip}{0pt}
   \setlength{\parsep}{0pt}
 }{\end{itemize}\vspace{-\topsep}}

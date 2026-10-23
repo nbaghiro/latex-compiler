@@ -27,12 +27,20 @@ if ! docker images | grep -q latex-compiler; then
     docker-compose build
 fi
 
-# Compile the document
+# Compile the document.
+#
+# The run happens inside the container rather than in the mounted directory. xelatex writes
+# .aux/.log/.out beside the source, and Docker Desktop's file sharing does not always keep up
+# with that many writes: every few compiles the run dies on "I can't write on file `x.log'".
+# Copying the sources in and only the PDF out makes it a single write, and leaves no build
+# litter in the project. The copy out is a redirect, not cp, because after the host removes a
+# file the container can still see the old directory entry and cp refuses with "File exists".
 docker run --rm \
-    -v $(pwd)/projects/$PROJECT:/work \
-    -w /work \
+    -v $(pwd)/projects/$PROJECT:/src \
     latex-compiler-latex \
-    xelatex -interaction=nonstopmode "$MAIN_FILE"
+    sh -c "mkdir -p /b && cp /src/* /b/ 2>/dev/null; cd /b && \
+           xelatex -interaction=nonstopmode '$MAIN_FILE'; st=\$?; \
+           [ -f '/b/$FILENAME.pdf' ] && cat '/b/$FILENAME.pdf' > '/src/$FILENAME.pdf'; exit \$st"
 
 # Check if compilation was successful
 if [ -f "projects/$PROJECT/$FILENAME.pdf" ]; then
@@ -49,6 +57,3 @@ else
     echo "❌ Compilation failed. Check the output above for errors."
     exit 1
 fi
-
-# Clean up auxiliary files in project directory
-rm -f "projects/$PROJECT"/*.aux "projects/$PROJECT"/*.log "projects/$PROJECT"/*.out
